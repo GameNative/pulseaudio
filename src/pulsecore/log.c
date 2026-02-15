@@ -31,7 +31,9 @@
 #include <sys/stat.h>
 
 #ifdef HAVE_EXECINFO_H
+#ifndef __ANDROID__
 #include <execinfo.h>
+#endif
 #endif
 
 #ifdef HAVE_SYSLOG_H
@@ -229,7 +231,7 @@ void pa_log_set_skip_backtrace(unsigned nlevels) {
     skip_backtrace = nlevels;
 }
 
-#ifdef HAVE_EXECINFO_H
+#if defined(HAVE_EXECINFO_H) && !defined(__ANDROID__)
 
 static char* get_backtrace(unsigned show_nframes) {
     void* trace[32];
@@ -441,7 +443,7 @@ void pa_log_levelv_meta(
     } else
         timestamp[0] = 0;
 
-#ifdef HAVE_EXECINFO_H
+#if defined(HAVE_EXECINFO_H) && !defined(__ANDROID__)
     if (_show_backtrace > 0)
         bt = get_backtrace(_show_backtrace);
 #endif
